@@ -257,9 +257,38 @@
       align-items: baseline;
       justify-content: space-between;
       gap: 6mm;
-      margin-top: auto;
+      margin-top: 0;
       padding-top: 4.5mm;
       border-top: 0.35mm solid rgba(20, 38, 92, 0.18);
+    }
+
+    .front-qr {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5mm;
+      margin: auto auto 6mm;
+      text-align: left;
+    }
+    .qr {
+      display: block;
+      width: 25mm;
+      height: 25mm;
+    }
+    .qr-caption {
+      font-size: 10.5pt;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--navy);
+    }
+    .qr-url {
+      margin-top: 1mm;
+      font-size: 8.4pt;
+      letter-spacing: 0.02em;
+      color: var(--muted);
     }
     .welcome {
       font-family: Georgia, "Times New Roman", ui-serif, serif;
@@ -366,33 +395,17 @@
       color: #8b97ad;
     }
 
-    .qrband {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 1.4mm;
-      margin-top: 2.5mm;
-      padding-top: 3.2mm;
+    .back-foot {
+      margin-top: 3mm;
+      padding-top: 3mm;
       border-top: 0.35mm solid var(--line);
       text-align: center;
-    }
-    .qr {
-      display: block;
-      width: 23mm;
-      height: 23mm;
-    }
-    .qr-caption {
-      font-size: 8.4pt;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--navy);
-    }
-    .qr-url {
-      font-size: 7.6pt;
-      letter-spacing: 0.02em;
+      font-size: 7.8pt;
+      line-height: 1.7;
+      letter-spacing: 0.03em;
       color: var(--muted);
     }
+    .back-foot strong { color: var(--navy); font-weight: 600; }
   </style>
 </head>
 <body>
@@ -418,6 +431,14 @@
 
       <div class="drinks-label">Hot &amp; Cold Drinks</div>
       <div class="drinks" id="drinks"></div>
+
+      <div class="front-qr">
+        <img class="qr" src="qr.png" alt="QR code for the Azul Bay Cafe online menu" width="1998" height="1998" />
+        <div>
+          <div class="qr-caption">Scan for our online menu</div>
+          <div class="qr-url">error-code22.github.io/azul-bay-menu</div>
+        </div>
+      </div>
 
       <footer class="front-foot">
         <span class="welcome">Welcome &middot; Karibu</span>
@@ -447,10 +468,8 @@
         <div class="col" id="col2"></div>
       </div>
 
-      <footer class="qrband">
-        <img class="qr" src="qr.png" alt="QR code for the Azul Bay Cafe online menu" width="1998" height="1998" />
-        <div class="qr-caption">Scan for our online menu</div>
-        <div class="qr-url">error-code22.github.io/azul-bay-menu</div>
+      <footer class="back-foot">
+        <strong>All prices in Kenyan Shillings (KES).</strong> &nbsp;&middot;&nbsp; Items may sell out &mdash; please ask our team. &nbsp;&middot;&nbsp; 0720 396 191 / 0143 738 144
       </footer>
     </div>
   </section>

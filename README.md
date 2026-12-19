@@ -14,14 +14,15 @@ No build step, no dependencies. Everything is driven by one data file, `menu.js`
 | `print.html` | Hardcopy source — A4, 2 pages (open in a browser and press Print)   |
 | `menu.pdf`   | Ready-to-print PDF generated from `print.html`                      |
 | `logo.png`   | Header logo (725×340)                                               |
-| `qr.png`     | QR code printed at the bottom of the back page                      |
+| `qr.png`     | QR code printed on page 1 (front), next to the drinks          |
 
 ## Hardcopy (2 pages, A4, double-sided)
 
 - **Page 1 — front:** logo, "Menu", *Delicious Food • Great Drinks*, **Hot & Cold Drinks**
-  (Coffee, Soda), "Welcome · Karibu" and the phone numbers, with a pale-blue wave along the bottom.
-- **Page 2 — back:** **Food Menu** in two columns (all dishes) and the QR code at the bottom
-  with "Scan for our online menu".
+  (Coffee, Soda), the **QR code** with "Scan for our online menu", then "Welcome · Karibu" and
+  the phone numbers over a pale-blue wave along the bottom.
+- **Page 2 — back:** **Food Menu** in two columns (all dishes) with a small footer line
+  (prices in KES, sold-out note, phone numbers).
 
 Print `menu.pdf` on A4, **double-sided, flip on long edge, 100% scale** (not "fit to page").
 Best at a print shop for full colour. Printing as *2 pages per sheet, double-sided* gives an

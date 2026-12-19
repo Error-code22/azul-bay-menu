@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0f0f10" />
+  <title>Azul Bay Hotel — Menu</title>
+  <meta name="description" content="Azul Bay Hotel menu: beef, fish, chicken and nyama choma, beans, githeri, eggs, greens and extras. Prices in Kenyan Shillings." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f0f10'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='28' fill='%23e2b857' text-anchor='middle'%3EAB%3C/text%3E%3C/svg%3E" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    :root {
+      --bg: #0f0f10;
+      --surface: #191919;
+      --line: #2b2b30;
+      --line-soft: #232327;
+      --text: #f3f0ea;
+      --muted: #a09d97;
+      --gold: #e2b857;
+      --radius: 14px;
+      --pad: 16px;
+    }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(900px 340px at 50% -160px, rgba(226, 184, 87, 0.18), transparent 72%),
+        var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 0 var(--pad) calc(48px + env(safe-area-inset-bottom));
+    }
+
+    /* ---------- Hero ---------- */
+    .hero { text-align: center; padding: 36px 0 22px; }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      font-size: 0.68rem;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    h1 {
+      margin: 0;
+      font-family: ui-serif, Georgia, "Times New Roman", serif;
+      font-size: clamp(1.8rem, 7vw, 2.45rem);
+      line-height: 1.1;
+      letter-spacing: 0.06em;
+      background: linear-gradient(180deg, #f7e3ab, #d5a844);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .rule {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      max-width: 220px;
+      margin: 16px auto 12px;
+    }
+    .rule::before,
+    .rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(226, 184, 87, 0.65), transparent);
+    }
+    .rule span {
+      width: 6px;
+      height: 6px;
+      border-radius: 1px;
+      background: var(--gold);
+      transform: rotate(45deg);
+    }
+
+    .hero p.sub { margin: 0; font-size: 0.85rem; color: var(--muted); }
+
+    /* ---------- Sticky toolbar ---------- */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      margin: 0 calc(var(--pad) * -1);
+      padding: 10px var(--pad) 6px;
+      background: linear-gradient(180deg, rgba(15, 15, 16, 0.97) 55%, rgba(15, 15, 16, 0.85));
+      border-bottom: 1px solid var(--line-soft);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .search { position: relative; display: flex; align-items: center; }
+
+    .search > svg {
+      position: absolute;
+      left: 14px;
+      width: 18px;
+      height: 18px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .search input {
+      width: 100%;
+      height: 48px;
+      padding: 0 46px 0 42px;
+      font: inherit;
+      font-size: 16px;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      outline: none;
+      appearance: none;
+      -webkit-appearance: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .search input::placeholder { color: #7d7a75; }
+    .search input:focus {
+      border-color: rgba(226, 184, 87, 0.55);
+      box-shadow: 0 0 0 3px rgba(226, 184, 87, 0.12);
+    }
+    .search input::-webkit-search-cancel-button { display: none; }
+
+    .clear {
+      position: absolute;
+      right: 6px;
+      display: none;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      color: var(--muted);
+      background: transparent;
+      border: 0;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+    .clear.show { display: grid; }
+    .clear:hover { color: var(--text); background: #26262a; }
+
+    .cats {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      padding-bottom: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .cats::-webkit-scrollbar { display: none; }
+
+    .chip {
+      flex: 0 0 auto;
+      padding: 8px 14px;
+      font: inherit;
+      font-size: 0.82rem;
+      line-height: 1.2;
+      color: #cfccc6;
+      white-space: nowrap;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .chip:hover { color: var(--text); border-color: #3a3a40; }
+    .chip.active {
+      color: #17130a;
+      font-weight: 650;
+      background: var(--gold);
+      border-color: var(--gold);
+    }
+
+    /* ---------- List ---------- */
+    .results {
+      margin: 16px 0 0;
+      font-size: 0.72rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #7f7c76;
+      min-height: 1em;
+    }
+
+    .group { margin-top: 22px; }
+
+    .group-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 10px;
+      font-size: 0.72rem;
+      font-weight: 650;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .group-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(226, 184, 87, 0.35), transparent);
+    }
+
+    .item {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 15px;
+      margin-bottom: 8px;
+      background: var(--surface);
+      border: 1px solid var(--line-soft);
+      border-radius: var(--radius);
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .item:hover { background: #1c1c1e; border-color: #33333a; }
+
+    .item .name { font-size: 0.97rem; font-weight: 550; line-height: 1.35; }
+    .item .note { margin-top: 3px; font-size: 0.76rem; line-height: 1.3; color: var(--muted); }
+
+    .price {
+      flex: 0 0 auto;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--gold);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .item.sold-out { opacity: 0.45; }
+    .item.sold-out .name { text-decoration: line-through; }
+    .item.sold-out .price {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ---------- Empty state ---------- */
+    .empty { padding: 56px 20px; text-align: center; color: var(--muted); }
+    .empty p { margin: 0 0 18px; font-size: 0.95rem; }
+
+    .btn {
+      padding: 11px 20px;
+      font: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #17130a;
+      background: var(--gold);
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .btn:hover { background: #efc766; }
+
+    /* ---------- Footer ---------- */
+    .foot {
+      margin-top: 38px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line-soft);
+      text-align: center;
+      font-size: 0.74rem;
+      line-height: 1.8;
+      color: #7f7c76;
+    }
+
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+    /* ---------- Print ---------- */
+    @media print {
+      body { background: #fff; color: #000; }
+      .toolbar, .hero .rule, .results, .foot { display: none; }
+      h1 { color: #000; background: none; -webkit-text-fill-color: #000; }
+      .item { background: #fff; border-color: #ddd; break-inside: avoid; }
+      .item:hover { background: #fff; }
+      .price { color: #000; }
+      .group-title { color: #000; }
+      .group-title::after { background: #ddd; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <p class="eyebrow">Digital Menu</p>
+      <h1>Azul Bay Hotel</h1>
+      <div class="rule" aria-hidden="true"><span></span></div>
+      <p class="sub">Fresh from the kitchen &middot; Prices in KES</p>
+    </header>
+
+    <div class="toolbar">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
+        </svg>
+        <input id="search" type="search" placeholder="Search a dish (fish, chapati, mbuzi&hellip;)"
+               autocomplete="off" spellcheck="false" aria-label="Search the menu" />
+        <button class="clear" id="clear" type="button" aria-label="Clear search">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        </button>
+      </div>
+      <nav class="cats" id="cats" aria-label="Menu categories"></nav>
+    </div>
+
+    <p class="results" id="results" aria-live="polite"></p>
+    <main id="list"></main>
+
+    <footer class="foot">
+      <div>All prices in Kenyan Shillings (KES).</div>
+      <div>Items may sell out &mdash; please ask our team.</div>
+    </footer>
+  </div>
+
+  <noscript>
+    <div style="max-width:640px;margin:0 auto;padding:24px 16px;text-align:center;color:#a09d97">
+      Please enable JavaScript to view the menu.
+    </div>
+  </noscript>
+
+  <script>
+    // ------------------------------------------------------------------
+    // Menu data — this is the only part you need to edit.
+    // Change a price, edit a note, or set available: false to mark Sold Out.
+    // ------------------------------------------------------------------
+    const MENU = [
+      // Beef
+      { category: "Beef", name: "Beef Stew / Wet Fry + Ugali", price: 250, note: "", available: true },
+      { category: "Beef", name: "Beef + Rice", price: 280, note: "", available: true },
+      { category: "Beef", name: "Beef + Chapati", price: 290, note: "", available: true },
+
+      // Fish
+      { category: "Fish", name: "Fish Stew + Ugali (Small)", price: 150, note: "", available: true },
+      { category: "Fish", name: "Fish Stew + Ugali (Medium)", price: 250, note: "", available: true },
+      { category: "Fish", name: "Fish Stew + Ugali (Large)", price: 350, note: "", available: true },
+      { category: "Fish", name: "Fish Wet Fry + Ugali (Small)", price: 150, note: "", available: true },
+      { category: "Fish", name: "Fish Wet Fry + Ugali (Medium)", price: 300, note: "", available: true },
+      { category: "Fish", name: "Fish Wet Fry + Ugali (Large)", price: 400, note: "", available: true },
+      { category: "Fish", name: "Omena + Ugali (Comrade Price)", price: 100, note: "", available: true },
+      { category: "Fish", name: "Omena + Ugali (Standard)", price: 150, note: "", available: true },
+
+      // Chicken & Nyama Choma
+      { category: "Chicken & Nyama Choma", name: "Chicken + Ugali (1 Piece)", price: 200, note: "", available: true },
+      { category: "Chicken & Nyama Choma", name: "Chicken + Ugali (1/4 Chicken)", price: 400, note: "", available: true },
+      { category: "Chicken & Nyama Choma", name: "Whole Chicken", price: 2000, note: "Served with 2 ugali", available: true },
+      { category: "Chicken & Nyama Choma", name: "Mbuzi + Ugali (250 g)", price: 250, note: "Nyama choma", available: true },
+      { category: "Chicken & Nyama Choma", name: "Mbuzi + Ugali (500 g)", price: 500, note: "Nyama choma", available: true },
+      { category: "Chicken & Nyama Choma", name: "Mbuzi + Ugali (1 kg)", price: 1000, note: "Nyama choma", available: true },
+
+      // Beans & Ndengu
+      { category: "Beans & Ndengu", name: "Beans / Ndengu + 1 Chapati", price: 70, note: "", available: true },
+      { category: "Beans & Ndengu", name: "Beans / Ndengu + 2 Chapati", price: 100, note: "", available: true },
+      { category: "Beans & Ndengu", name: "Beans / Ndengu + Rice", price: 100, note: "", available: true },
+      { category: "Beans & Ndengu", name: "Plain Beans", price: 50, note: "", available: true },
+      { category: "Beans & Ndengu", name: "Plain Ndengu", price: 40, note: "", available: true },
+
+      // Githeri / Nyoyo
+      { category: "Githeri / Nyoyo", name: "Githeri Plain", price: 100, note: "", available: true },
+      { category: "Githeri / Nyoyo", name: "Githeri + Chapati", price: 140, note: "", available: true },
+      { category: "Githeri / Nyoyo", name: "Githeri + Rice", price: 150, note: "", available: true },
+
+      // Eggs
+      { category: "Eggs", name: "Eggs + Ugali (1 Egg)", price: 100, note: "", available: true },
+      { category: "Eggs", name: "Eggs + Ugali (2 Eggs)", price: 150, note: "", available: true },
+      { category: "Eggs", name: "Eggs + Ugali (3 Eggs)", price: 200, note: "", available: true },
+      { category: "Eggs", name: "Kienyeji Eggs + Ugali & Mboga (1 Egg)", price: 150, note: "With ugali & mboga", available: true },
+      { category: "Eggs", name: "Kienyeji Eggs + Ugali & Mboga (2 Eggs)", price: 200, note: "With ugali & mboga", available: true },
+      { category: "Eggs", name: "Kienyeji Eggs + Ugali & Mboga (3 Eggs)", price: 250, note: "With ugali & mboga", available: true },
+
+      // Greens
+      { category: "Greens", name: "Sukuma + Ugali", price: 60, note: "", available: true },
+      { category: "Greens", name: "Kienyeji Greens + Ugali", price: 100, note: "", available: true },
+
+      // Extras
+      { category: "Extras", name: "Plain Chapati", price: 30, note: "", available: true },
+      { category: "Extras", name: "Plain Rice", price: 50, note: "", available: true }
+    ];
+
+    (function () {
+      "use strict";
+
+      const listEl = document.getElementById("list");
+      const catsEl = document.getElementById("cats");
+      const resultsEl = document.getElementById("results");
+      const searchEl = document.getElementById("search");
+      const clearEl = document.getElementById("clear");
+
+      const CATEGORIES = ["All", ...new Set(MENU.map(i => i.category))];
+      const state = { cat: "All", q: "" };
+
+      const esc = s => String(s).replace(/[&<>"']/g, c => (
+        { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]
+      ));
+      const money = n => n.toLocaleString("en-KE") + "/=";
+      const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+      function buildChips() {
+        catsEl.innerHTML = CATEGORIES.map(c =>
+          `<button type="button" class="chip${c === state.cat ? " active" : ""}"
+                   data-cat="${esc(c)}" aria-pressed="${c === state.cat}">${esc(c)}</button>`
+        ).join("");
+      }
+
+      function render() {
+        const tokens = norm(state.q).trim().split(/\s+/).filter(Boolean);
+
+        const items = MENU.filter(i => {
+          if (state.cat !== "All" && i.category !== state.cat) return false;
+          if (!tokens.length) return true;
+          const hay = norm(i.name + " " + i.category + " " + (i.note || ""));
+          return tokens.every(t => hay.includes(t));
+        });
+
+        resultsEl.textContent = items.length
+          ? `${items.length} ${items.length === 1 ? "dish" : "dishes"}${state.cat !== "All" ? " · " + state.cat : ""}`
+          : "";
+
+        if (!items.length) {
+          listEl.innerHTML =
+            `<div class="empty">
+               <p>No dishes match &ldquo;${esc(state.q)}&rdquo;.</p>
+               <button class="btn" type="button" id="reset">Show full menu</button>
+             </div>`;
+          return;
+        }
+
+        const groups = new Map();
+        for (const item of items) {
+          if (!groups.has(item.category)) groups.set(item.category, []);
+          groups.get(item.category).push(item);
+        }
+
+        listEl.innerHTML = [...groups].map(([cat, rows]) =>
+          `<section class="group">
+             <h2 class="group-title">${esc(cat)}</h2>
+             ${rows.map(i => `
+               <article class="item${i.available === false ? " sold-out" : ""}">
+                 <div>
+                   <div class="name">${esc(i.name)}</div>
+                   ${i.note ? `<div class="note">${esc(i.note)}</div>` : ""}
+                 </div>
+                 <div class="price">${i.available === false ? "Sold out" : money(i.price)}</div>
+               </article>`).join("")}
+           </section>`
+        ).join("");
+      }
+
+      function selectCat(cat) {
+        state.cat = cat;
+        [...catsEl.children].forEach(btn => {
+          const on = btn.dataset.cat === cat;
+          btn.classList.toggle("active", on);
+          btn.setAttribute("aria-pressed", String(on));
+          if (on) btn.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+        });
+        render();
+      }
+
+      function resetAll() {
+        state.cat = "All";
+        state.q = "";
+        searchEl.value = "";
+        clearEl.classList.remove("show");
+        buildChips();
+        render();
+      }
+
+      catsEl.addEventListener("click", e => {
+        const btn = e.target.closest(".chip");
+        if (btn) selectCat(btn.dataset.cat);
+      });
+
+      searchEl.addEventListener("input", () => {
+        state.q = searchEl.value;
+        clearEl.classList.toggle("show", state.q.length > 0);
+        render();
+      });
+
+      clearEl.addEventListener("click", () => {
+        state.q = "";
+        searchEl.value = "";
+        clearEl.classList.remove("show");
+        searchEl.focus();
+        render();
+      });
+
+      listEl.addEventListener("click", e => {
+        if (e.target.closest("#reset")) resetAll();
+      });
+
+      document.addEventListener("keydown", e => {
+        if (e.key === "/" && document.activeElement !== searchEl) {
+          e.preventDefault();
+          searchEl.focus();
+        }
+        if (e.key === "Escape" && document.activeElement === searchEl) {
+          state.q = "";
+          searchEl.value = "";
+          clearEl.classList.remove("show");
+          render();
+        }
+      });
+
+      // Printing always shows the complete menu, never a filtered view.
+      window.addEventListener("beforeprint", () => {
+        if (state.q || state.cat !== "All") resetAll();
+      });
+
+      buildChips();
+      render();
+    })();
+  </script>
+</body>
+</html>

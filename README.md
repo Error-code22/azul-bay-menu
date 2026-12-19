@@ -1,20 +1,25 @@
 # Azul Bay Cafe — Online Menu & Hardcopy
 
 - **Online menu:** https://error-code22.github.io/azul-bay-menu/
-- **Printable PDF:** https://error-code22.github.io/azul-bay-menu/menu.pdf
+- **Printable PDF (2 pages, A4 portrait, double-sided):** https://error-code22.github.io/azul-bay-menu/menu.pdf
+- **Landscape one-page PDF (A4):** https://error-code22.github.io/azul-bay-menu/menu-landscape.pdf
+- **Editable Word version (A4 landscape):** https://error-code22.github.io/azul-bay-menu/menu-landscape.docx
 
-No build step, no dependencies. Everything is driven by one data file, `menu.js`.
+Everything is driven by one data file, `menu.js`.
 
 ## Files
 
-| File         | What it is                                                          |
-|--------------|---------------------------------------------------------------------|
-| `menu.js`    | **All prices and dishes** — `MENU` (food) and `DRINKS`              |
-| `index.html` | Online menu — white/pale-blue background, dark blue text, phone-first |
-| `print.html` | Hardcopy source — A4, 2 pages (open in a browser and press Print)   |
-| `menu.pdf`   | Ready-to-print PDF generated from `print.html`                      |
-| `logo.png`   | Header logo (725×340)                                               |
-| `qr.png`     | QR code printed on page 1 (front), next to the drinks          |
+| File                  | What it is                                                          |
+|-----------------------|---------------------------------------------------------------------|
+| `menu.js`             | **All prices and dishes** — `MENU` (food) and `DRINKS`              |
+| `index.html`          | Online menu — white/pale-blue background, dark blue text, phone-first |
+| `print.html`          | Hardcopy source — A4, 2 pages (open in a browser and press Print)   |
+| `menu.pdf`            | Ready-to-print PDF generated from `print.html` (2 pages, portrait)  |
+| `build_docx.py`       | Builds the landscape Word file from `menu.js` + `logo.png` + `qr.png` |
+| `menu-landscape.docx` | Editable Word menu — **A4 landscape, 1 page**, front + back side by side |
+| `menu-landscape.pdf`  | PDF exported from `menu-landscape.docx` (1 page, A4 landscape)      |
+| `logo.png`            | Header logo (725×340)                                               |
+| `qr.png`              | QR code printed on page 1 (front), next to the drinks          |
 
 ## Hardcopy (2 pages, A4, double-sided)
 
@@ -39,6 +44,49 @@ git add -A; git commit -m "Update menu"; git push
 ```
 
 (You can also just open `print.html` in Chrome → **Print / Save as PDF**.)
+
+## Landscape one-page version (Word + PDF)
+
+`menu-landscape.docx` is a single **A4 landscape** page holding both portrait pages side by side:
+
+- **Left half — front:** logo, "MENU", *Delicious Food • Great Drinks*, **Hot & Cold Drinks**
+  (Coffee, Soda), the QR code + "Scan for our online menu" and the "Welcome · Karibu" footer.
+- **Right half — back:** **Food Menu** header with small logo, all dishes in two columns and
+  the small footer line.
+
+It is real, editable Word text (not an image): dotted-leader tab stops for dish → price,
+borderless tables for the two halves and the two food columns. It needs **python-docx**
+(`pip install python-docx`) and Microsoft Word (for the PDF export).
+
+### Regenerating the landscape Word + PDF
+
+1. Edit `menu.js`, then build the Word file:
+
+   ```powershell
+   cd C:\src\azul-bay-menu
+   python build_docx.py
+   ```
+
+2. Export it to PDF with Word (adjust sizes/spacing in `build_docx.py` if text no longer fits
+   on one page after adding many items):
+
+   ```powershell
+   $word = New-Object -ComObject Word.Application
+   $word.Visible = $false
+   $doc = $word.Documents.Open("C:\src\azul-bay-menu\menu-landscape.docx", $false, $true, $false)
+   $doc.SaveAs2("C:\src\azul-bay-menu\menu-landscape.pdf", 17)   # 17 = PDF
+   $doc.Close($false); $word.Quit()
+   ```
+
+3. Commit and push:
+
+   ```powershell
+   git add -A; git commit -m "Update landscape menu"; git push
+   ```
+
+If Word is already open with another document, close it first so the automation runs cleanly.
+The layout targets one A4 landscape page (297×210 mm); after regenerating, check that Word
+reports **1 page** (`$doc.ComputeStatistics(2)`).
 
 ## Design
 

@@ -10,7 +10,7 @@ No build step, no dependencies. Everything is driven by one data file, `menu.js`
 | File         | What it is                                                          |
 |--------------|---------------------------------------------------------------------|
 | `menu.js`    | **All prices and dishes** — `MENU` (food) and `DRINKS`              |
-| `index.html` | Online menu — dark navy theme, phone-first, no buttons or search    |
+| `index.html` | Online menu — white/pale-blue background, dark blue text, phone-first |
 | `print.html` | Hardcopy source — A4, 2 pages (open in a browser and press Print)   |
 | `menu.pdf`   | Ready-to-print PDF generated from `print.html`                      |
 | `logo.png`   | Header logo (725×340)                                               |
@@ -19,16 +19,13 @@ No build step, no dependencies. Everything is driven by one data file, `menu.js`
 ## Hardcopy (2 pages, A4, double-sided)
 
 - **Page 1 — front:** logo, "Menu", *Delicious Food • Great Drinks*, **Hot & Cold Drinks**
-  (Coffee, Tea, Local Favourites, Cold Drinks), "Welcome · Karibu" and the phone numbers.
-- **Page 2 — back:** **Food Menu** in two columns (all 35 dishes) and the QR code at the bottom
+  (Coffee, Soda), "Welcome · Karibu" and the phone numbers, with a pale-blue wave along the bottom.
+- **Page 2 — back:** **Food Menu** in two columns (all dishes) and the QR code at the bottom
   with "Scan for our online menu".
 
 Print `menu.pdf` on A4, **double-sided, flip on long edge, 100% scale** (not "fit to page").
 Best at a print shop for full colour. Printing as *2 pages per sheet, double-sided* gives an
 A5 booklet sheet instead.
-
-The hardcopy deliberately stays **light (white paper, navy ink)** so it prints cleanly and cheaply;
-only the online menu uses the dark navy background.
 
 ### Regenerating `menu.pdf` after editing `menu.js`
 
@@ -44,21 +41,22 @@ git add -A; git commit -m "Update menu"; git push
 
 ## Design
 
-**Online menu** — colours taken from the logo:
+**Online menu** — light background, dark blue text, colours taken from the logo:
 
 | Token    | Value     | Used for                                   |
 |----------|-----------|--------------------------------------------|
-| `--bg`   | `#0c1a3a` | Deep navy page background                  |
-| `--sky`  | `#57b0ea` | Links, focus outline                       |
-| `--sun`  | `#f7c33f` | Prices, category dots                      |
-| text     | `#eef4fd` | Dish names; category headers are pure white|
+| `--navy` | `#14265c` | Dish names, prices, category headers       |
+| `--sky`  | `#2f8fd6` | Links, focus outline                       |
+| `--sun`  | `#f7c33f` | Category dots                              |
+| `--bg`   | `#f2f8fd` | Pale-blue page background with white paper feel |
 
 Category headers (BEEF, FISH, BEANS & NDENGU …) are **larger and bolder** (1.06rem, weight 800,
-uppercase) than the dish names (0.95rem, weight 500). Layout is a classic printed menu: dotted
-leader between dish and price, no cards or buttons.
+uppercase, dark blue) than the dish names (0.95rem, weight 500). Layout is a classic printed
+menu: dotted leader between dish and price, no cards or buttons, no search bar.
 
-**Hardcopy** — white paper, navy `#14265c` + gold `#f7c33f`, framed border; category headers are
-also larger and bolder (14pt on the front, 10.8pt on the back) than the dishes under them.
+**Hardcopy** — white paper, navy `#14265c` + gold `#f7c33f`, framed border and a pale wave on
+the front; category headers are also larger and bolder (16pt on the front, 10.8pt on the back)
+than the dishes under them.
 
 ## Updating prices
 
@@ -78,27 +76,24 @@ Edit `menu.js`:
 
 Then commit, push, and regenerate the PDF if the hardcopy should change too.
 
-## Current confirmed prices
+## Current menu notes
 
-- **Plain Chapati — 40/=** (confirmed by owner; replaces the old 30/=)
-- **Beans & Ndengu section** (updated by owner):
-  - Plain Beans 60/= · Beans + 1 Chapati 100/= · Beans + Rice 110/=
-  - Plain Ndengu 40/= · Ndengu + 1 Chapati 80/= · Ndengu + Rice 90/=
+**Beans & Ndengu** (updated by the owner):
+
+- Plain Beans 60/= · Beans + 1 Chapati 100/= · Beans + Rice 110/=
+- Plain Ndengu 40/= · Ndengu + 1 Chapati 80/= · Ndengu + Rice 90/=
 - The old "Beans/Ndengu + 2 Chapati 100/=" line was dropped when the section was split into
   separate Beans and Ndengu items.
 
-## Notes on the drinks data
+**Extras:** Plain Chapati 40/= (confirmed by owner; replaces the old 30/=) · Plain Rice 50/=.
 
-`DRINKS` uses the prices from the old laminated menu (no updated drink prices were given):
+**Drinks** (from the owner's handwritten drinks note — "Kofi" = coffee):
 
-- Coffee: White 100/=, Black 50/=
-- Tea: With Milk Small Mug 30/=, Big Mug 50/=; Special Tea/Herbal White 80/=, Black 50/=
-- Local Favourites: Uji 30/=, Cassava 30/=
-- Cold Drinks: Soda 70/=
+- Coffee: White Coffee 100/=, Black Coffee 50/=
+- Soda: 300 ml 40/=, 200 ml 25/=, 500 ml 70/=
 
-The old menu also listed *Nyoyo Githeri 80* and *Chapati 30* under Local Favourites. They were left
-off the drinks page because Githeri and Chapati now appear on the food page at the current prices
-(Githeri Plain 100/=, Plain Chapati 40/=). Add them to `DRINKS` if you want them on the front too.
+The old laminated menu's Tea, Special Tea/Herbal, Uji and Cassava were replaced by this note.
+Add them back to `DRINKS` in `menu.js` if they are still sold.
 
 The QR caption says "Scan for our online menu" — that assumes `qr.png` points to
 https://error-code22.github.io/azul-bay-menu/. Replace `qr.png` if the code should point elsewhere.

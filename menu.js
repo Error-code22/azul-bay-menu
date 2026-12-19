@@ -58,22 +58,14 @@ const MENU = [
     ];
 
 // Drinks - shown on page 1 of the hardcopy menu (print.html).
-// Prices taken from the old laminated menu (no updated drink prices were given).
+// Taken from the owner's handwritten drinks note ("Kofi" = coffee).
 const DRINKS = [
   // Coffee
   { category: "Coffee", name: "White Coffee", price: 100, note: "" },
   { category: "Coffee", name: "Black Coffee", price: 50, note: "" },
 
-  // Tea
-  { category: "Tea", name: "Tea With Milk (Small Mug)", price: 30, note: "" },
-  { category: "Tea", name: "Tea With Milk (Big Mug)", price: 50, note: "" },
-  { category: "Tea", name: "Special Tea / Herbal (White)", price: 80, note: "" },
-  { category: "Tea", name: "Special Tea / Herbal (Black)", price: 50, note: "" },
-
-  // Local Favourites
-  { category: "Local Favourites", name: "Uji", price: 30, note: "" },
-  { category: "Local Favourites", name: "Cassava", price: 30, note: "" },
-
-  // Cold Drinks
-  { category: "Cold Drinks", name: "Soda", price: 70, note: "" }
+  // Soda
+  { category: "Soda", name: "Soda (300 ml)", price: 40, note: "" },
+  { category: "Soda", name: "Soda (200 ml)", price: 25, note: "" },
+  { category: "Soda", name: "Soda (500 ml)", price: 70, note: "" }
 ];

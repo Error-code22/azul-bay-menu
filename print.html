@@ -159,16 +159,16 @@
 
     .front .logo {
       display: block;
-      width: 76mm;
+      width: 88mm;
       height: auto;
       margin: 3mm auto 0;
-      border-radius: 3.5mm;
+      border-radius: 4mm;
     }
 
     .front .title {
-      margin: 8mm 0 0;
+      margin: 9mm 0 0;
       font-family: Georgia, "Times New Roman", ui-serif, serif;
-      font-size: 31pt;
+      font-size: 36pt;
       font-weight: 700;
       line-height: 1;
       letter-spacing: 0.42em;
@@ -177,21 +177,21 @@
     }
 
     .motto {
-      margin: 5mm 0 0;
+      margin: 6mm 0 0;
       font-family: Georgia, "Times New Roman", ui-serif, serif;
       font-style: italic;
-      font-size: 13.5pt;
+      font-size: 15pt;
       color: var(--sky);
     }
-    .motto .sep { font-style: normal; color: var(--sun); padding: 0 2.4mm; }
+    .motto .sep { font-style: normal; color: var(--sun); padding: 0 2.6mm; }
 
     .orn {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 3.5mm;
-      width: 78mm;
-      margin: 5.5mm auto 0;
+      width: 86mm;
+      margin: 6.5mm auto 0;
     }
     .orn::before, .orn::after {
       content: "";
@@ -210,8 +210,8 @@
       align-items: center;
       justify-content: center;
       gap: 5mm;
-      margin: 10mm 0 3mm;
-      font-size: 10.5pt;
+      margin: 13mm 0 6mm;
+      font-size: 12pt;
       font-weight: 700;
       letter-spacing: 0.26em;
       text-indent: 0.26em;
@@ -220,34 +220,46 @@
     }
     .drinks-label::before, .drinks-label::after {
       content: "";
-      width: 26mm;
-      border-top: 0.45mm solid var(--sun);
+      width: 28mm;
+      border-top: 0.5mm solid var(--sun);
     }
 
     .drinks {
-      flex: 1;
-      width: 132mm;
+      width: 148mm;
       margin: 0 auto;
-      padding: 2mm 0 3mm;
       text-align: left;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-around;
     }
-    .front .group-title { font-size: 14pt; margin-bottom: 2.6mm; }
-    .front .group-title::before { width: 2.6mm; height: 2.6mm; }
-    .front .item { padding: 1.5mm 0; }
-    .front .name, .front .price { font-size: 12.2pt; }
-    .front .note { font-size: 8.6pt; margin-top: 0.4mm; }
+    .front .group { margin-bottom: 14mm; }
+    .front .group:last-child { margin-bottom: 0; }
+    .front .group-title { font-size: 16pt; margin-bottom: 3mm; gap: 2.4mm; letter-spacing: 0.12em; }
+    .front .group-title::before { width: 3mm; height: 3mm; }
+    .front .group-title::after { border-top-width: 0.35mm; }
+    .front .item { padding: 3.1mm 0; }
+    .front .name, .front .price { font-size: 15pt; }
+    .front .leader { border-bottom-width: 0.45mm; transform: translateY(-0.75mm); }
+    .front .note { font-size: 9.4pt; margin-top: 0.6mm; }
+
+    .front .wave {
+      position: absolute;
+      left: 7mm;
+      right: 7mm;
+      bottom: 7mm;
+      width: calc(100% - 14mm);
+      height: 36mm;
+      z-index: 0;
+      border-radius: 0 0 3mm 3mm;
+    }
 
     .front-foot {
+      position: relative;
+      z-index: 2;
       display: flex;
       align-items: baseline;
       justify-content: space-between;
       gap: 6mm;
-      margin-top: 4mm;
+      margin-top: auto;
       padding-top: 4.5mm;
-      border-top: 0.35mm solid var(--line);
+      border-top: 0.35mm solid rgba(20, 38, 92, 0.18);
     }
     .welcome {
       font-family: Georgia, "Times New Roman", ui-serif, serif;
@@ -393,6 +405,10 @@
   <!-- ================= PAGE 1: FRONT — logo + drinks ================= -->
   <section class="sheet front" aria-label="Front page: logo and drinks">
     <div class="frame" aria-hidden="true"></div>
+    <svg class="wave" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 66 C 160 18, 320 18, 480 60 S 780 104, 1000 42 L 1000 120 L 0 120 Z" fill="#e3f1fb" />
+      <path d="M0 84 C 170 44, 330 44, 490 78 S 790 112, 1000 62" fill="none" stroke="#8fc4ea" stroke-width="3.5" />
+    </svg>
     <div class="front-inner">
       <img class="logo" src="logo.png" alt="Azul Bay Cafe" width="725" height="340" />
 

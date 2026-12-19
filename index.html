@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="color-scheme" content="dark" />
-  <meta name="theme-color" content="#0c1a3a" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#f2f8fd" />
   <title>Azul Bay Cafe — Menu</title>
   <meta name="description" content="Azul Bay Cafe menu: beef, fish, chicken and nyama choma, beans, githeri, eggs, greens and extras. Prices in Kenyan Shillings." />
   <meta property="og:title" content="Azul Bay Cafe — Menu" />
@@ -17,15 +17,14 @@
     :root {
       /* Brand palette taken from the Azul Bay logo */
       --navy: #14265c;
-      --sky: #57b0ea;
+      --sky: #2f8fd6;
       --sun: #f7c33f;
 
-      --bg: #0c1a3a;
-      --bg-glow: #1b3a78;
-      --text: #eef4fd;
-      --muted: #a2b6d6;
-      --line: rgba(255, 255, 255, 0.1);
-      --leader: rgba(170, 190, 220, 0.42);
+      --bg: #f2f8fd;
+      --text: var(--navy);
+      --muted: #5f6f90;
+      --line: #d7e3f1;
+      --leader: #b3c4dc;
 
       --pad: 16px;
     }
@@ -38,7 +37,7 @@
       font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       color: var(--text);
       background:
-        radial-gradient(900px 420px at 50% -200px, var(--bg-glow), transparent 70%),
+        radial-gradient(900px 380px at 50% -190px, #d9edfc, transparent 72%),
         var(--bg);
       -webkit-font-smoothing: antialiased;
     }
@@ -60,40 +59,39 @@
     }
 
     /* ---------- Hero ---------- */
-    .hero { padding: 30px 0 22px; text-align: center; }
+    .hero { padding: 28px 0 20px; text-align: center; }
 
     .logo {
       display: block;
-      width: min(272px, 74vw);
+      width: min(264px, 72vw);
       height: auto;
       margin: 0 auto;
       border-radius: 14px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-      outline: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 6px 22px rgba(20, 38, 92, 0.13);
     }
 
     .tagline {
-      margin: 18px 0 0;
-      font-size: 0.7rem;
-      letter-spacing: 0.22em;
+      margin: 16px 0 0;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--muted);
     }
 
     /* ---------- Menu ---------- */
     .group { margin-top: 30px; }
-    .group:first-child { margin-top: 18px; }
+    .group:first-child { margin-top: 16px; }
 
     .group-title {
       display: flex;
       align-items: center;
-      gap: 11px;
-      margin: 0 0 10px;
+      gap: 10px;
+      margin: 0 0 9px;
       font-size: 1.06rem;
       font-weight: 800;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: #ffffff;
+      color: var(--navy);
     }
     .group-title::before {
       content: "";
@@ -107,10 +105,10 @@
       content: "";
       flex: 1;
       height: 1px;
-      background: linear-gradient(90deg, rgba(247, 195, 63, 0.4), transparent);
+      background: linear-gradient(90deg, var(--line), transparent);
     }
 
-    .item { padding: 10px 0; }
+    .item { padding: 9px 0; }
 
     .line {
       display: flex;
@@ -122,7 +120,7 @@
       font-size: 0.95rem;
       font-weight: 500;
       line-height: 1.35;
-      color: #e9f0fb;
+      color: var(--navy);
     }
 
     .leader {
@@ -137,25 +135,25 @@
       flex: 0 0 auto;
       font-size: 0.98rem;
       font-weight: 700;
-      color: var(--sun);
+      color: var(--navy);
       white-space: nowrap;
       font-variant-numeric: tabular-nums;
     }
 
     .note {
-      margin-top: 2px;
+      margin-top: 1px;
       font-size: 0.77rem;
       line-height: 1.35;
       color: var(--muted);
     }
 
-    .item.sold-out .name { color: #7d8dad; text-decoration: line-through; }
+    .item.sold-out .name { color: #8b97ad; text-decoration: line-through; }
     .item.sold-out .price {
       font-size: 0.72rem;
       font-weight: 600;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: #7d8dad;
+      color: #8b97ad;
     }
 
     /* ---------- Footer ---------- */
@@ -166,27 +164,23 @@
       text-align: center;
       font-size: 0.74rem;
       line-height: 1.9;
-      color: #8fa3c2;
+      color: #8190ab;
     }
     .foot a {
       color: var(--sky);
       text-decoration: none;
-      border-bottom: 1px solid rgba(87, 176, 234, 0.4);
+      border-bottom: 1px solid rgba(47, 143, 214, 0.4);
     }
-    .foot a:hover { color: #9ccbf0; }
+    .foot a:hover { color: var(--navy); }
 
     :focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; }
 
     /* ---------- Print (the dedicated hardcopy is print.html) ---------- */
     @media print {
-      body { background: #fff; color: #000; }
+      body { background: #fff; }
       .foot { display: none; }
-      .logo { width: 220px; box-shadow: none; outline: 0; }
+      .logo { width: 220px; box-shadow: none; }
       .group { break-inside: avoid-page; }
-      .group-title { color: #000; }
-      .name { color: #000; }
-      .price { color: #000; }
-      .leader { border-color: #999; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -216,7 +210,7 @@
   </div>
 
   <noscript>
-    <div style="max-width:640px;margin:0 auto;padding:24px 16px;text-align:center;color:#a2b6d6">
+    <div style="max-width:640px;margin:0 auto;padding:24px 16px;text-align:center;color:#5f6f90">
       Please enable JavaScript to view the menu.
     </div>
   </noscript>

@@ -11,15 +11,14 @@ The header uses the real `logo.png` (725×340). Colours follow it:
 | Token       | Value     | Used for                          |
 |-------------|-----------|-----------------------------------|
 | `--navy`    | `#14265c` | Dish names, prices, headings      |
-| `--sky`     | `#2f8fd6` | Search focus, links               |
+| `--sky`     | `#2f8fd6` | Focus outline                     |
 | `--sun`     | `#f7c33f` | Category dots                     |
 | `--bg`      | `#f2f8fd` | Page background (light mode)      |
 
 All of these live at the top of the `<style>` block — change one value and the whole page follows.
 
-The menu is a classic printed-menu layout: no cards or boxes, just dish name, dotted
-leader and price, in one continuous scroll grouped by category. There are no filter
-buttons; the search box is the only control (press `/` to jump to it, `Esc` to clear).
+The menu is a classic printed-menu layout: no cards or boxes and no controls at all, just
+dish name, dotted leader and price, in one continuous scroll grouped by category.
 
 ## Updating the menu
 

@@ -6,18 +6,19 @@ A single-file, mobile-first menu page. No build step, no dependencies — just `
 
 ## Design
 
-Colours follow the Azul Bay logo:
+The header uses the real `logo.png` (725×340). Colours follow it:
 
 | Token       | Value     | Used for                          |
 |-------------|-----------|-----------------------------------|
-| `--navy`    | `#14265c` | Wordmark, dish names, prices      |
-| `--sky`     | `#2f8fd6` | Wave mark, search focus, buttons  |
-| `--sun`     | `#f7c33f` | Sun mark, category dots           |
+| `--navy`    | `#14265c` | Dish names, prices, headings      |
+| `--sky`     | `#2f8fd6` | Search focus, links               |
+| `--sun`     | `#f7c33f` | Category dots                     |
 | `--bg`      | `#f2f8fd` | Page background (light mode)      |
 
 All of these live at the top of the `<style>` block — change one value and the whole page follows.
 
-The whole menu is displayed in one continuous scroll, grouped by category. There are no filter
+The menu is a classic printed-menu layout: no cards or boxes, just dish name, dotted
+leader and price, in one continuous scroll grouped by category. There are no filter
 buttons; the search box is the only control (press `/` to jump to it, `Esc` to clear).
 
 ## Updating the menu
@@ -47,14 +48,11 @@ git push
 
 GitHub Pages redeploys automatically in about a minute.
 
-## Swapping in the real logo image
+## Files
 
-The header currently uses an inline SVG (sun + waves + bird) plus a text wordmark, so the page
-loads with zero image requests. To use the actual logo:
-
-1. Save the logo as `logo.png` next to `index.html`.
-2. Replace the `<svg class="mark">…</svg>` block with:
-   `<img class="mark" src="logo.png" alt="Azul Bay Cafe" width="160" height="75" />`
+- `index.html` — the whole page (HTML, CSS and menu data in one file)
+- `logo.png` — header logo, referenced as `logo.png`. To swap it, replace the file
+  (a wide PNG around 725×340 works best).
 
 ## To confirm
 

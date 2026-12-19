@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <title>Azul Bay Cafe — Hardcopy Menu (A4, 2 pages)</title>
+  <meta name="description" content="Printable A4 menu for Azul Bay Cafe: drinks and logo on the front, food and QR code on the back." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314265c'/%3E%3Ccircle cx='32' cy='26' r='11' fill='%23f7c33f'/%3E%3Cpath d='M11 41c6-4 10-4 16 0s10 4 16 0 10-4 16 0' fill='none' stroke='%23ffffff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
+
+  <style>
+    @page { size: A4 portrait; margin: 0; }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    :root {
+      --navy: #14265c;
+      --sky: #2f8fd6;
+      --sun: #f7c33f;
+      --muted: #5f6f90;
+      --line: #c9d7e8;
+      --leader: #9fb2cc;
+      --pale: #eaf4fc;
+    }
+
+    html, body { margin: 0; padding: 0; }
+
+    body {
+      background: #dfe7f0;
+      color: var(--navy);
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ---------- Screen-only toolbar ---------- */
+    .screen-bar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px 18px;
+      padding: 12px 16px;
+      background: var(--navy);
+      color: #e9f2fb;
+      font-size: 0.85rem;
+    }
+    .screen-bar strong { color: var(--sun); }
+    .screen-bar button {
+      padding: 9px 22px;
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--navy);
+      background: var(--sun);
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .screen-bar button:hover { background: #ffd35c; }
+    .screen-bar a { color: #bcdcf5; text-decoration: underline; text-underline-offset: 3px; }
+
+    /* ---------- A4 sheets ---------- */
+    .sheet {
+      position: relative;
+      width: 210mm;
+      height: 297mm;
+      margin: 0 auto;
+      overflow: hidden;
+      background: #ffffff;
+      page-break-after: always;
+      break-after: page;
+    }
+    .sheet:last-of-type { page-break-after: auto; break-after: auto; }
+
+    @media screen {
+      .sheet { margin-top: 18px; box-shadow: 0 10px 34px rgba(20, 38, 92, 0.18); }
+      .sheet:last-of-type { margin-bottom: 40px; }
+    }
+    @media print {
+      body { background: #fff; }
+      .screen-bar { display: none !important; }
+      .sheet { margin: 0; box-shadow: none; }
+    }
+
+    /* Decorative double frame on both pages */
+    .frame {
+      position: absolute;
+      inset: 6mm;
+      border: 1.1mm solid var(--navy);
+      border-radius: 3.5mm;
+      pointer-events: none;
+    }
+    .frame::after {
+      content: "";
+      position: absolute;
+      inset: 1.7mm;
+      border: 0.35mm solid var(--sun);
+      border-radius: 2mm;
+    }
+
+    /* ---------- Shared item styles ---------- */
+    .group-title {
+      display: flex;
+      align-items: center;
+      gap: 1.8mm;
+      margin: 0;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--navy);
+    }
+    .group-title::before {
+      content: "";
+      flex: 0 0 auto;
+      border-radius: 50%;
+      background: var(--sun);
+    }
+    .group-title::after {
+      content: "";
+      flex: 1;
+      border-top: 0.3mm solid var(--line);
+    }
+
+    .line { display: flex; align-items: baseline; gap: 1.8mm; }
+    .name { font-weight: 500; line-height: 1.28; color: var(--navy); }
+    .leader {
+      flex: 1 1 4mm;
+      min-width: 3mm;
+      border-bottom: 0.35mm dotted var(--leader);
+      transform: translateY(-0.5mm);
+    }
+    .price {
+      flex: 0 0 auto;
+      font-weight: 700;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      color: var(--navy);
+    }
+    .note { color: var(--muted); line-height: 1.25; }
+    .sold-out .name { color: #8b97ad; text-decoration: line-through; }
+
+    /* =========================================================
+       PAGE 1 — FRONT: logo + drinks
+       ========================================================= */
+    .front-inner {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      padding: 17mm 22mm 14mm;
+      display: flex;
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .front .logo {
+      display: block;
+      width: 76mm;
+      height: auto;
+      margin: 3mm auto 0;
+      border-radius: 3.5mm;
+    }
+
+    .front .title {
+      margin: 8mm 0 0;
+      font-family: Georgia, "Times New Roman", ui-serif, serif;
+      font-size: 31pt;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: 0.42em;
+      text-indent: 0.42em;
+      color: var(--navy);
+    }
+
+    .motto {
+      margin: 5mm 0 0;
+      font-family: Georgia, "Times New Roman", ui-serif, serif;
+      font-style: italic;
+      font-size: 13.5pt;
+      color: var(--sky);
+    }
+    .motto .sep { font-style: normal; color: var(--sun); padding: 0 2.4mm; }
+
+    .orn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3.5mm;
+      width: 78mm;
+      margin: 5.5mm auto 0;
+    }
+    .orn::before, .orn::after {
+      content: "";
+      flex: 1;
+      border-top: 0.35mm solid var(--line);
+    }
+    .orn span {
+      width: 2.4mm;
+      height: 2.4mm;
+      background: var(--sun);
+      transform: rotate(45deg);
+    }
+
+    .drinks-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5mm;
+      margin: 10mm 0 3mm;
+      font-size: 10.5pt;
+      font-weight: 700;
+      letter-spacing: 0.26em;
+      text-indent: 0.26em;
+      text-transform: uppercase;
+      color: var(--navy);
+    }
+    .drinks-label::before, .drinks-label::after {
+      content: "";
+      width: 26mm;
+      border-top: 0.45mm solid var(--sun);
+    }
+
+    .drinks {
+      flex: 1;
+      width: 132mm;
+      margin: 0 auto;
+      padding: 2mm 0 3mm;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+    }
+    .front .group-title { font-size: 14pt; margin-bottom: 2.6mm; }
+    .front .group-title::before { width: 2.6mm; height: 2.6mm; }
+    .front .item { padding: 1.5mm 0; }
+    .front .name, .front .price { font-size: 12.2pt; }
+    .front .note { font-size: 8.6pt; margin-top: 0.4mm; }
+
+    .front-foot {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6mm;
+      margin-top: 4mm;
+      padding-top: 4.5mm;
+      border-top: 0.35mm solid var(--line);
+    }
+    .welcome {
+      font-family: Georgia, "Times New Roman", ui-serif, serif;
+      font-style: italic;
+      font-size: 14pt;
+      color: var(--sky);
+    }
+    .phones {
+      font-size: 10pt;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--navy);
+    }
+
+    /* =========================================================
+       PAGE 2 — BACK: food + QR
+       ========================================================= */
+    .back-inner {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      padding: 13mm 16mm 12mm;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .back-head {
+      display: flex;
+      align-items: center;
+      gap: 5mm;
+      padding-bottom: 3mm;
+      margin-bottom: 4.6mm;
+      border-bottom: 0.5mm solid var(--navy);
+      position: relative;
+    }
+    .back-head::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1.25mm;
+      height: 0.35mm;
+      background: var(--sun);
+    }
+    .logo-sm {
+      display: block;
+      width: 46mm;
+      height: auto;
+      border-radius: 2.5mm;
+    }
+    .back-titles { flex: 1; text-align: left; }
+    .back-kicker {
+      margin-bottom: 1.2mm;
+      font-size: 7.4pt;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .back-title {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", ui-serif, serif;
+      font-size: 21pt;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: 0.05em;
+      color: var(--navy);
+    }
+    .back-side {
+      text-align: right;
+      font-size: 7.6pt;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      line-height: 1.8;
+      color: var(--muted);
+    }
+    .back-side strong {
+      display: block;
+      font-size: 8.6pt;
+      letter-spacing: 0.18em;
+      color: var(--navy);
+    }
+
+    .cols {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 9mm;
+      align-items: start;
+    }
+    .col { min-width: 0; }
+
+    .back .group { margin-bottom: 4mm; break-inside: avoid; }
+    .back .group-title { font-size: 10.8pt; margin-bottom: 1.5mm; }
+    .back .group-title::before { width: 2.2mm; height: 2.2mm; }
+    .back .item { padding: 0.95mm 0; }
+    .back .name, .back .price { font-size: 9.7pt; }
+    .back .note { font-size: 7.6pt; margin-top: 0.2mm; }
+    .back .sold-out .price {
+      font-size: 7.4pt;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #8b97ad;
+    }
+
+    .qrband {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.4mm;
+      margin-top: 2.5mm;
+      padding-top: 3.2mm;
+      border-top: 0.35mm solid var(--line);
+      text-align: center;
+    }
+    .qr {
+      display: block;
+      width: 23mm;
+      height: 23mm;
+    }
+    .qr-caption {
+      font-size: 8.4pt;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--navy);
+    }
+    .qr-url {
+      font-size: 7.6pt;
+      letter-spacing: 0.02em;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="screen-bar">
+    <span><strong>Hardcopy menu</strong> &middot; A4, double-sided (2 pages)</span>
+    <button type="button" onclick="window.print()">Print / Save as PDF</button>
+    <a href="menu.pdf">Download the PDF</a>
+  </div>
+
+  <!-- ================= PAGE 1: FRONT — logo + drinks ================= -->
+  <section class="sheet front" aria-label="Front page: logo and drinks">
+    <div class="frame" aria-hidden="true"></div>
+    <div class="front-inner">
+      <img class="logo" src="logo.png" alt="Azul Bay Cafe" width="725" height="340" />
+
+      <h1 class="title">Menu</h1>
+      <p class="motto">Delicious Food <span class="sep">&bull;</span> Great Drinks</p>
+      <div class="orn" aria-hidden="true"><span></span></div>
+
+      <div class="drinks-label">Hot &amp; Cold Drinks</div>
+      <div class="drinks" id="drinks"></div>
+
+      <footer class="front-foot">
+        <span class="welcome">Welcome &middot; Karibu</span>
+        <span class="phones">0720 396 191 &nbsp;&middot;&nbsp; 0143 738 144</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ================= PAGE 2: BACK — food + QR ================= -->
+  <section class="sheet back" aria-label="Back page: food menu and QR code">
+    <div class="frame" aria-hidden="true"></div>
+    <div class="back-inner">
+      <header class="back-head">
+        <img class="logo-sm" src="logo.png" alt="" width="725" height="340" />
+        <div class="back-titles">
+          <div class="back-kicker">Azul Bay Cafe</div>
+          <h2 class="back-title">Food Menu</h2>
+        </div>
+        <div class="back-side">
+          <strong>Prices in KES</strong>
+          Fresh from the kitchen
+        </div>
+      </header>
+
+      <div class="cols">
+        <div class="col" id="col1"></div>
+        <div class="col" id="col2"></div>
+      </div>
+
+      <footer class="qrband">
+        <img class="qr" src="qr.png" alt="QR code for the Azul Bay Cafe online menu" width="1998" height="1998" />
+        <div class="qr-caption">Scan for our online menu</div>
+        <div class="qr-url">error-code22.github.io/azul-bay-menu</div>
+      </footer>
+    </div>
+  </section>
+
+  <script src="menu.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      const esc = s => String(s).replace(/[&<>"']/g, c => (
+        { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]
+      ));
+      const money = n => n.toLocaleString("en-KE") + "/=";
+
+      const groupBy = items => {
+        const map = new Map();
+        for (const it of items) {
+          if (!map.has(it.category)) map.set(it.category, []);
+          map.get(it.category).push(it);
+        }
+        return [...map];
+      };
+
+      const rowsHtml = rows => rows.map(i => `
+        <div class="item${i.available === false ? " sold-out" : ""}">
+          <div class="line">
+            <span class="name">${esc(i.name)}</span>
+            <span class="leader" aria-hidden="true"></span>
+            <span class="price">${i.available === false ? "Sold out" : money(i.price)}</span>
+          </div>
+          ${i.note ? `<div class="note">${esc(i.note)}</div>` : ""}
+        </div>`).join("");
+
+      const sectionHtml = ([cat, rows]) => `
+        <section class="group">
+          <h3 class="group-title">${esc(cat)}</h3>
+          ${rowsHtml(rows)}
+        </section>`;
+
+      // Front page: drinks
+      document.getElementById("drinks").innerHTML =
+        groupBy(DRINKS).map(sectionHtml).join("");
+
+      // Back page: food, split into two columns at the most balanced point
+      const sections = groupBy(MENU).map(([cat, rows]) => ({
+        html: sectionHtml([cat, rows]),
+        weight: rows.reduce((sum, i) => sum + (i.note ? 1.4 : 1), 0) + 2
+      }));
+      const total = sections.reduce((sum, s) => sum + s.weight, 0);
+
+      let splitAt = 1;
+      let bestDiff = Infinity;
+      let acc = 0;
+      for (let k = 1; k < sections.length; k++) {
+        acc += sections[k - 1].weight;
+        const diff = Math.abs(acc - (total - acc));
+        if (diff < bestDiff) { bestDiff = diff; splitAt = k; }
+      }
+
+      document.getElementById("col1").innerHTML =
+        sections.slice(0, splitAt).map(s => s.html).join("");
+      document.getElementById("col2").innerHTML =
+        sections.slice(splitAt).map(s => s.html).join("");
+    })();
+  </script>
+</body>
+</html>

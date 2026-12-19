@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="color-scheme" content="light" />
-  <meta name="theme-color" content="#f2f8fd" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0c1a3a" />
   <title>Azul Bay Cafe — Menu</title>
   <meta name="description" content="Azul Bay Cafe menu: beef, fish, chicken and nyama choma, beans, githeri, eggs, greens and extras. Prices in Kenyan Shillings." />
   <meta property="og:title" content="Azul Bay Cafe — Menu" />
@@ -17,14 +17,15 @@
     :root {
       /* Brand palette taken from the Azul Bay logo */
       --navy: #14265c;
-      --sky: #2f8fd6;
+      --sky: #57b0ea;
       --sun: #f7c33f;
 
-      --bg: #f2f8fd;
-      --text: var(--navy);
-      --muted: #5f6f90;
-      --line: #d7e3f1;
-      --leader: #b3c4dc;
+      --bg: #0c1a3a;
+      --bg-glow: #1b3a78;
+      --text: #eef4fd;
+      --muted: #a2b6d6;
+      --line: rgba(255, 255, 255, 0.1);
+      --leader: rgba(170, 190, 220, 0.42);
 
       --pad: 16px;
     }
@@ -37,7 +38,7 @@
       font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       color: var(--text);
       background:
-        radial-gradient(900px 380px at 50% -190px, #d9edfc, transparent 72%),
+        radial-gradient(900px 420px at 50% -200px, var(--bg-glow), transparent 70%),
         var(--bg);
       -webkit-font-smoothing: antialiased;
     }
@@ -59,45 +60,46 @@
     }
 
     /* ---------- Hero ---------- */
-    .hero { padding: 28px 0 20px; text-align: center; }
+    .hero { padding: 30px 0 22px; text-align: center; }
 
     .logo {
       display: block;
-      width: min(264px, 72vw);
+      width: min(272px, 74vw);
       height: auto;
       margin: 0 auto;
       border-radius: 14px;
-      box-shadow: 0 6px 22px rgba(20, 38, 92, 0.13);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      outline: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .tagline {
-      margin: 16px 0 0;
-      font-size: 0.72rem;
-      letter-spacing: 0.2em;
+      margin: 18px 0 0;
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
       color: var(--muted);
     }
 
     /* ---------- Menu ---------- */
-    .group { margin-top: 26px; }
-    .group:first-child { margin-top: 14px; }
+    .group { margin-top: 30px; }
+    .group:first-child { margin-top: 18px; }
 
     .group-title {
       display: flex;
       align-items: center;
-      gap: 10px;
-      margin: 0 0 8px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.17em;
+      gap: 11px;
+      margin: 0 0 10px;
+      font-size: 1.06rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--navy);
+      color: #ffffff;
     }
     .group-title::before {
       content: "";
       flex: 0 0 auto;
-      width: 6px;
-      height: 6px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: var(--sun);
     }
@@ -105,10 +107,10 @@
       content: "";
       flex: 1;
       height: 1px;
-      background: linear-gradient(90deg, var(--line), transparent);
+      background: linear-gradient(90deg, rgba(247, 195, 63, 0.4), transparent);
     }
 
-    .item { padding: 9px 0; }
+    .item { padding: 10px 0; }
 
     .line {
       display: flex;
@@ -117,10 +119,10 @@
     }
 
     .name {
-      font-size: 0.98rem;
+      font-size: 0.95rem;
       font-weight: 500;
       line-height: 1.35;
-      color: var(--navy);
+      color: #e9f0fb;
     }
 
     .leader {
@@ -133,48 +135,58 @@
 
     .price {
       flex: 0 0 auto;
-      font-size: 0.96rem;
+      font-size: 0.98rem;
       font-weight: 700;
-      color: var(--navy);
+      color: var(--sun);
       white-space: nowrap;
       font-variant-numeric: tabular-nums;
     }
 
     .note {
-      margin-top: 1px;
+      margin-top: 2px;
       font-size: 0.77rem;
       line-height: 1.35;
       color: var(--muted);
     }
 
-    .item.sold-out .name { color: #8b97ad; text-decoration: line-through; }
+    .item.sold-out .name { color: #7d8dad; text-decoration: line-through; }
     .item.sold-out .price {
       font-size: 0.72rem;
       font-weight: 600;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: #8b97ad;
+      color: #7d8dad;
     }
 
     /* ---------- Footer ---------- */
     .foot {
-      margin-top: 40px;
-      padding-top: 18px;
+      margin-top: 44px;
+      padding-top: 20px;
       border-top: 1px solid var(--line);
       text-align: center;
       font-size: 0.74rem;
-      line-height: 1.8;
-      color: #8190ab;
+      line-height: 1.9;
+      color: #8fa3c2;
     }
+    .foot a {
+      color: var(--sky);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(87, 176, 234, 0.4);
+    }
+    .foot a:hover { color: #9ccbf0; }
 
     :focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; }
 
-    /* ---------- Print ---------- */
+    /* ---------- Print (the dedicated hardcopy is print.html) ---------- */
     @media print {
-      body { background: #fff; }
+      body { background: #fff; color: #000; }
       .foot { display: none; }
-      .logo { width: 220px; box-shadow: none; }
+      .logo { width: 220px; box-shadow: none; outline: 0; }
       .group { break-inside: avoid-page; }
+      .group-title { color: #000; }
+      .name { color: #000; }
+      .price { color: #000; }
+      .leader { border-color: #999; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -199,74 +211,18 @@
     <footer class="foot">
       <div>All prices in Kenyan Shillings (KES).</div>
       <div>Items may sell out &mdash; please ask our team.</div>
+      <div><a href="menu.pdf">Printable menu (PDF)</a></div>
     </footer>
   </div>
 
   <noscript>
-    <div style="max-width:640px;margin:0 auto;padding:24px 16px;text-align:center;color:#5f6f90">
+    <div style="max-width:640px;margin:0 auto;padding:24px 16px;text-align:center;color:#a2b6d6">
       Please enable JavaScript to view the menu.
     </div>
   </noscript>
 
+  <script src="menu.js"></script>
   <script>
-    // ------------------------------------------------------------------
-    // Menu data — this is the only part you need to edit.
-    // Change a price, edit a note, or set available: false to mark Sold Out.
-    // The whole menu is always shown, grouped by category in this order.
-    // ------------------------------------------------------------------
-    const MENU = [
-      // Beef
-      { category: "Beef", name: "Beef Stew / Wet Fry + Ugali", price: 250, note: "", available: true },
-      { category: "Beef", name: "Beef + Rice", price: 280, note: "", available: true },
-      { category: "Beef", name: "Beef + Chapati", price: 290, note: "", available: true },
-
-      // Fish
-      { category: "Fish", name: "Fish Stew + Ugali (Small)", price: 150, note: "", available: true },
-      { category: "Fish", name: "Fish Stew + Ugali (Medium)", price: 250, note: "", available: true },
-      { category: "Fish", name: "Fish Stew + Ugali (Large)", price: 350, note: "", available: true },
-      { category: "Fish", name: "Fish Wet Fry + Ugali (Small)", price: 150, note: "", available: true },
-      { category: "Fish", name: "Fish Wet Fry + Ugali (Medium)", price: 300, note: "", available: true },
-      { category: "Fish", name: "Fish Wet Fry + Ugali (Large)", price: 400, note: "", available: true },
-      { category: "Fish", name: "Omena + Ugali (Comrade Price)", price: 100, note: "", available: true },
-      { category: "Fish", name: "Omena + Ugali (Standard)", price: 150, note: "", available: true },
-
-      // Chicken & Nyama Choma
-      { category: "Chicken & Nyama Choma", name: "Chicken + Ugali (1 Piece)", price: 200, note: "", available: true },
-      { category: "Chicken & Nyama Choma", name: "Chicken + Ugali (1/4 Chicken)", price: 400, note: "", available: true },
-      { category: "Chicken & Nyama Choma", name: "Whole Chicken", price: 2000, note: "Served with 2 ugali", available: true },
-      { category: "Chicken & Nyama Choma", name: "Mbuzi + Ugali (250 g)", price: 250, note: "Nyama choma", available: true },
-      { category: "Chicken & Nyama Choma", name: "Mbuzi + Ugali (500 g)", price: 500, note: "Nyama choma", available: true },
-      { category: "Chicken & Nyama Choma", name: "Mbuzi + Ugali (1 kg)", price: 1000, note: "Nyama choma", available: true },
-
-      // Beans & Ndengu
-      { category: "Beans & Ndengu", name: "Beans / Ndengu + 1 Chapati", price: 70, note: "", available: true },
-      { category: "Beans & Ndengu", name: "Beans / Ndengu + 2 Chapati", price: 100, note: "", available: true },
-      { category: "Beans & Ndengu", name: "Beans / Ndengu + Rice", price: 100, note: "", available: true },
-      { category: "Beans & Ndengu", name: "Plain Beans", price: 50, note: "", available: true },
-      { category: "Beans & Ndengu", name: "Plain Ndengu", price: 40, note: "", available: true },
-
-      // Githeri / Nyoyo
-      { category: "Githeri / Nyoyo", name: "Githeri Plain", price: 100, note: "", available: true },
-      { category: "Githeri / Nyoyo", name: "Githeri + Chapati", price: 140, note: "", available: true },
-      { category: "Githeri / Nyoyo", name: "Githeri + Rice", price: 150, note: "", available: true },
-
-      // Eggs
-      { category: "Eggs", name: "Eggs + Ugali (1 Egg)", price: 100, note: "", available: true },
-      { category: "Eggs", name: "Eggs + Ugali (2 Eggs)", price: 150, note: "", available: true },
-      { category: "Eggs", name: "Eggs + Ugali (3 Eggs)", price: 200, note: "", available: true },
-      { category: "Eggs", name: "Kienyeji Eggs + Ugali & Mboga (1 Egg)", price: 150, note: "With ugali & mboga", available: true },
-      { category: "Eggs", name: "Kienyeji Eggs + Ugali & Mboga (2 Eggs)", price: 200, note: "With ugali & mboga", available: true },
-      { category: "Eggs", name: "Kienyeji Eggs + Ugali & Mboga (3 Eggs)", price: 250, note: "With ugali & mboga", available: true },
-
-      // Greens
-      { category: "Greens", name: "Sukuma + Ugali", price: 60, note: "", available: true },
-      { category: "Greens", name: "Kienyeji Greens + Ugali", price: 100, note: "", available: true },
-
-      // Extras
-      { category: "Extras", name: "Plain Chapati", price: 30, note: "", available: true },
-      { category: "Extras", name: "Plain Rice", price: 50, note: "", available: true }
-    ];
-
     (function () {
       "use strict";
 

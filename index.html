@@ -3,23 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="color-scheme" content="dark" />
-  <meta name="theme-color" content="#0f0f10" />
-  <title>Azul Bay Hotel — Menu</title>
-  <meta name="description" content="Azul Bay Hotel menu: beef, fish, chicken and nyama choma, beans, githeri, eggs, greens and extras. Prices in Kenyan Shillings." />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f0f10'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='28' fill='%23e2b857' text-anchor='middle'%3EAB%3C/text%3E%3C/svg%3E" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#f2f8fd" />
+  <title>Azul Bay Cafe — Menu</title>
+  <meta name="description" content="Azul Bay Cafe menu: beef, fish, chicken and nyama choma, beans, githeri, eggs, greens and extras. Prices in Kenyan Shillings." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314265c'/%3E%3Ccircle cx='32' cy='26' r='11' fill='%23f7c33f'/%3E%3Cpath d='M11 41c6-4 10-4 16 0s10 4 16 0 10-4 16 0' fill='none' stroke='%23ffffff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
 
   <style>
     *, *::before, *::after { box-sizing: border-box; }
 
     :root {
-      --bg: #0f0f10;
-      --surface: #191919;
-      --line: #2b2b30;
-      --line-soft: #232327;
-      --text: #f3f0ea;
-      --muted: #a09d97;
-      --gold: #e2b857;
+      /* Brand palette taken from the Azul Bay logo */
+      --navy: #14265c;
+      --navy-soft: #2a3f78;
+      --sky: #2f8fd6;
+      --sky-pale: #e3f1fb;
+      --sun: #f7c33f;
+
+      --bg: #f2f8fd;
+      --surface: #ffffff;
+      --text: var(--navy);
+      --muted: #5f6f90;
+      --line: #dde8f4;
+
       --radius: 14px;
       --pad: 16px;
     }
@@ -32,7 +38,7 @@
       font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       color: var(--text);
       background:
-        radial-gradient(900px 340px at 50% -160px, rgba(226, 184, 87, 0.18), transparent 72%),
+        radial-gradient(900px 380px at 50% -190px, #d9edfc, transparent 72%),
         var(--bg);
       -webkit-font-smoothing: antialiased;
     }
@@ -44,62 +50,62 @@
     }
 
     /* ---------- Hero ---------- */
-    .hero { text-align: center; padding: 36px 0 22px; }
+    .hero { padding: 28px 0 20px; text-align: center; }
 
-    .eyebrow {
-      margin: 0 0 10px;
-      font-size: 0.68rem;
-      letter-spacing: 0.32em;
-      text-transform: uppercase;
-      color: var(--muted);
+    .mark {
+      display: block;
+      width: 132px;
+      height: 62px;
+      margin: 0 auto 6px;
     }
 
     h1 {
       margin: 0;
       font-family: ui-serif, Georgia, "Times New Roman", serif;
-      font-size: clamp(1.8rem, 7vw, 2.45rem);
-      line-height: 1.1;
-      letter-spacing: 0.06em;
-      background: linear-gradient(180deg, #f7e3ab, #d5a844);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      font-style: italic;
+      font-weight: 600;
+      font-size: clamp(2rem, 8.5vw, 2.7rem);
+      line-height: 1.05;
+      letter-spacing: 0.005em;
+      color: var(--navy);
     }
 
-    .rule {
+    .cafe {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      max-width: 220px;
-      margin: 16px auto 12px;
+      gap: 12px;
+      margin: 12px 0 0;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.42em;
+      text-indent: 0.42em;
+      color: var(--navy);
     }
-    .rule::before,
-    .rule::after {
-      content: "";
-      flex: 1;
+    .cafe span {
+      width: 44px;
       height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(226, 184, 87, 0.65), transparent);
+      background: linear-gradient(90deg, transparent, var(--navy));
     }
-    .rule span {
-      width: 6px;
-      height: 6px;
-      border-radius: 1px;
-      background: var(--gold);
-      transform: rotate(45deg);
+    .cafe span:last-child {
+      background: linear-gradient(90deg, var(--navy), transparent);
     }
 
-    .hero p.sub { margin: 0; font-size: 0.85rem; color: var(--muted); }
+    .tagline {
+      margin: 14px 0 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
 
-    /* ---------- Sticky toolbar ---------- */
+    /* ---------- Sticky search ---------- */
     .toolbar {
       position: sticky;
       top: 0;
       z-index: 20;
       margin: 0 calc(var(--pad) * -1);
-      padding: 10px var(--pad) 6px;
-      background: linear-gradient(180deg, rgba(15, 15, 16, 0.97) 55%, rgba(15, 15, 16, 0.85));
-      border-bottom: 1px solid var(--line-soft);
+      padding: 10px var(--pad);
+      background: rgba(242, 248, 253, 0.92);
+      border-bottom: 1px solid rgba(221, 232, 244, 0.9);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
     }
@@ -111,7 +117,7 @@
       left: 14px;
       width: 18px;
       height: 18px;
-      color: var(--muted);
+      color: var(--sky);
       pointer-events: none;
     }
 
@@ -121,19 +127,20 @@
       padding: 0 46px 0 42px;
       font: inherit;
       font-size: 16px;
-      color: var(--text);
+      color: var(--navy);
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 12px;
       outline: none;
       appearance: none;
       -webkit-appearance: none;
+      box-shadow: 0 1px 2px rgba(20, 38, 92, 0.05);
       transition: border-color 0.15s, box-shadow 0.15s;
     }
-    .search input::placeholder { color: #7d7a75; }
+    .search input::placeholder { color: #93a2bd; }
     .search input:focus {
-      border-color: rgba(226, 184, 87, 0.55);
-      box-shadow: 0 0 0 3px rgba(226, 184, 87, 0.12);
+      border-color: var(--sky);
+      box-shadow: 0 0 0 3px rgba(47, 143, 214, 0.16);
     }
     .search input::-webkit-search-cancel-button { display: none; }
 
@@ -152,69 +159,44 @@
       cursor: pointer;
     }
     .clear.show { display: grid; }
-    .clear:hover { color: var(--text); background: #26262a; }
+    .clear:hover { color: var(--navy); background: var(--sky-pale); }
 
-    .cats {
-      display: flex;
-      gap: 8px;
-      margin-top: 10px;
-      padding-bottom: 6px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
-    }
-    .cats::-webkit-scrollbar { display: none; }
-
-    .chip {
-      flex: 0 0 auto;
-      padding: 8px 14px;
-      font: inherit;
-      font-size: 0.82rem;
-      line-height: 1.2;
-      color: #cfccc6;
-      white-space: nowrap;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      cursor: pointer;
-      transition: background 0.15s, color 0.15s, border-color 0.15s;
-    }
-    .chip:hover { color: var(--text); border-color: #3a3a40; }
-    .chip.active {
-      color: #17130a;
-      font-weight: 650;
-      background: var(--gold);
-      border-color: var(--gold);
-    }
-
-    /* ---------- List ---------- */
+    /* ---------- Menu list ---------- */
     .results {
       margin: 16px 0 0;
-      font-size: 0.72rem;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: #7f7c76;
       min-height: 1em;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #8190ab;
     }
 
-    .group { margin-top: 22px; }
+    .group { margin-top: 24px; }
 
     .group-title {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       margin: 0 0 10px;
       font-size: 0.72rem;
-      font-weight: 650;
-      letter-spacing: 0.18em;
+      font-weight: 700;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--gold);
+      color: var(--navy);
+    }
+    .group-title::before {
+      content: "";
+      flex: 0 0 auto;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--sun);
     }
     .group-title::after {
       content: "";
       flex: 1;
       height: 1px;
-      background: linear-gradient(90deg, rgba(226, 184, 87, 0.35), transparent);
+      background: linear-gradient(90deg, var(--line), transparent);
     }
 
     .item {
@@ -225,11 +207,15 @@
       padding: 13px 15px;
       margin-bottom: 8px;
       background: var(--surface);
-      border: 1px solid var(--line-soft);
+      border: 1px solid var(--line);
       border-radius: var(--radius);
-      transition: border-color 0.15s, background 0.15s;
+      box-shadow: 0 1px 2px rgba(20, 38, 92, 0.04);
+      transition: border-color 0.15s, box-shadow 0.15s;
     }
-    .item:hover { background: #1c1c1e; border-color: #33333a; }
+    .item:hover {
+      border-color: #c3ddf3;
+      box-shadow: 0 3px 10px rgba(20, 38, 92, 0.07);
+    }
 
     .item .name { font-size: 0.97rem; font-weight: 550; line-height: 1.35; }
     .item .note { margin-top: 3px; font-size: 0.76rem; line-height: 1.3; color: var(--muted); }
@@ -238,19 +224,19 @@
       flex: 0 0 auto;
       font-size: 0.95rem;
       font-weight: 700;
-      color: var(--gold);
+      color: var(--navy);
       white-space: nowrap;
       font-variant-numeric: tabular-nums;
     }
 
-    .item.sold-out { opacity: 0.45; }
-    .item.sold-out .name { text-decoration: line-through; }
+    .item.sold-out { background: #f8fafd; border-style: dashed; }
+    .item.sold-out .name { color: #8b97ad; text-decoration: line-through; }
     .item.sold-out .price {
       font-size: 0.72rem;
       font-weight: 600;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--muted);
+      color: #97a3b8;
     }
 
     /* ---------- Empty state ---------- */
@@ -262,37 +248,34 @@
       font: inherit;
       font-size: 0.86rem;
       font-weight: 600;
-      color: #17130a;
-      background: var(--gold);
+      color: #fff;
+      background: var(--sky);
       border: 0;
       border-radius: 999px;
       cursor: pointer;
     }
-    .btn:hover { background: #efc766; }
+    .btn:hover { background: #2479b8; }
 
     /* ---------- Footer ---------- */
     .foot {
-      margin-top: 38px;
+      margin-top: 40px;
       padding-top: 18px;
-      border-top: 1px solid var(--line-soft);
+      border-top: 1px solid var(--line);
       text-align: center;
       font-size: 0.74rem;
       line-height: 1.8;
-      color: #7f7c76;
+      color: #8190ab;
     }
 
-    :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    :focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
 
     /* ---------- Print ---------- */
     @media print {
-      body { background: #fff; color: #000; }
-      .toolbar, .hero .rule, .results, .foot { display: none; }
-      h1 { color: #000; background: none; -webkit-text-fill-color: #000; }
-      .item { background: #fff; border-color: #ddd; break-inside: avoid; }
-      .item:hover { background: #fff; }
-      .price { color: #000; }
-      .group-title { color: #000; }
-      .group-title::after { background: #ddd; }
+      body { background: #fff; }
+      .toolbar, .results, .foot { display: none; }
+      .mark { width: 100px; height: 47px; }
+      .item { box-shadow: none; break-inside: avoid; }
+      .group { break-inside: avoid-page; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -307,10 +290,18 @@
 <body>
   <div class="wrap">
     <header class="hero">
-      <p class="eyebrow">Digital Menu</p>
-      <h1>Azul Bay Hotel</h1>
-      <div class="rule" aria-hidden="true"><span></span></div>
-      <p class="sub">Fresh from the kitchen &middot; Prices in KES</p>
+      <svg class="mark" viewBox="0 0 140 66" aria-hidden="true" focusable="false">
+        <circle cx="70" cy="28" r="14" fill="#f7c33f" />
+        <path d="M6 40c11-7 20-7 31 0s20 7 31 0 20-7 31 0 20 7 31 0"
+              fill="none" stroke="#2f8fd6" stroke-width="4.5" stroke-linecap="round" />
+        <path d="M14 50c9-5 17-5 26 0s17 5 26 0 17-5 26 0 17 5 26 0"
+              fill="none" stroke="#a8cdec" stroke-width="3" stroke-linecap="round" />
+        <path d="M104 16c4-4.5 7.5-4.5 11 0 3.5-4.5 7-4.5 11 0"
+              fill="none" stroke="#14265c" stroke-width="2.6" stroke-linecap="round" />
+      </svg>
+      <h1>Azul Bay</h1>
+      <p class="cafe"><span></span>CAFE<span></span></p>
+      <p class="tagline">Digital Menu &middot; Prices in KES</p>
     </header>
 
     <div class="toolbar">
@@ -327,7 +318,6 @@
           </svg>
         </button>
       </div>
-      <nav class="cats" id="cats" aria-label="Menu categories"></nav>
     </div>
 
     <p class="results" id="results" aria-live="polite"></p>
@@ -340,7 +330,7 @@
   </div>
 
   <noscript>
-    <div style="max-width:640px;margin:0 auto;padding:24px 16px;text-align:center;color:#a09d97">
+    <div style="max-width:640px;margin:0 auto;padding:24px 16px;text-align:center;color:#5f6f90">
       Please enable JavaScript to view the menu.
     </div>
   </noscript>
@@ -349,6 +339,7 @@
     // ------------------------------------------------------------------
     // Menu data — this is the only part you need to edit.
     // Change a price, edit a note, or set available: false to mark Sold Out.
+    // The whole menu is always shown, grouped by category in this order.
     // ------------------------------------------------------------------
     const MENU = [
       // Beef
@@ -407,13 +398,11 @@
       "use strict";
 
       const listEl = document.getElementById("list");
-      const catsEl = document.getElementById("cats");
       const resultsEl = document.getElementById("results");
       const searchEl = document.getElementById("search");
       const clearEl = document.getElementById("clear");
 
-      const CATEGORIES = ["All", ...new Set(MENU.map(i => i.category))];
-      const state = { cat: "All", q: "" };
+      const state = { q: "" };
 
       const esc = s => String(s).replace(/[&<>"']/g, c => (
         { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]
@@ -421,25 +410,17 @@
       const money = n => n.toLocaleString("en-KE") + "/=";
       const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
-      function buildChips() {
-        catsEl.innerHTML = CATEGORIES.map(c =>
-          `<button type="button" class="chip${c === state.cat ? " active" : ""}"
-                   data-cat="${esc(c)}" aria-pressed="${c === state.cat}">${esc(c)}</button>`
-        ).join("");
-      }
-
       function render() {
         const tokens = norm(state.q).trim().split(/\s+/).filter(Boolean);
 
         const items = MENU.filter(i => {
-          if (state.cat !== "All" && i.category !== state.cat) return false;
           if (!tokens.length) return true;
           const hay = norm(i.name + " " + i.category + " " + (i.note || ""));
           return tokens.every(t => hay.includes(t));
         });
 
-        resultsEl.textContent = items.length
-          ? `${items.length} ${items.length === 1 ? "dish" : "dishes"}${state.cat !== "All" ? " · " + state.cat : ""}`
+        resultsEl.textContent = tokens.length
+          ? `${items.length} ${items.length === 1 ? "dish" : "dishes"} found`
           : "";
 
         if (!items.length) {
@@ -472,30 +453,12 @@
         ).join("");
       }
 
-      function selectCat(cat) {
-        state.cat = cat;
-        [...catsEl.children].forEach(btn => {
-          const on = btn.dataset.cat === cat;
-          btn.classList.toggle("active", on);
-          btn.setAttribute("aria-pressed", String(on));
-          if (on) btn.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
-        });
-        render();
-      }
-
       function resetAll() {
-        state.cat = "All";
         state.q = "";
         searchEl.value = "";
         clearEl.classList.remove("show");
-        buildChips();
         render();
       }
-
-      catsEl.addEventListener("click", e => {
-        const btn = e.target.closest(".chip");
-        if (btn) selectCat(btn.dataset.cat);
-      });
 
       searchEl.addEventListener("input", () => {
         state.q = searchEl.value;
@@ -504,11 +467,8 @@
       });
 
       clearEl.addEventListener("click", () => {
-        state.q = "";
-        searchEl.value = "";
-        clearEl.classList.remove("show");
+        resetAll();
         searchEl.focus();
-        render();
       });
 
       listEl.addEventListener("click", e => {
@@ -521,19 +481,15 @@
           searchEl.focus();
         }
         if (e.key === "Escape" && document.activeElement === searchEl) {
-          state.q = "";
-          searchEl.value = "";
-          clearEl.classList.remove("show");
-          render();
+          resetAll();
         }
       });
 
       // Printing always shows the complete menu, never a filtered view.
       window.addEventListener("beforeprint", () => {
-        if (state.q || state.cat !== "All") resetAll();
+        if (state.q) resetAll();
       });
 
-      buildChips();
       render();
     })();
   </script>
